@@ -1,0 +1,12 @@
+﻿
+
+TimeCreated      : 11/22/2026 8:11:25 PM
+Id               : 2004
+ProviderName     : Microsoft-Windows-Resource-Exhaustion-Detector
+LevelDisplayName : Warning
+Message          : Windows successfully diagnosed a low virtual memory condition. The following programs consumed the 
+                   most virtual memory: powershell.exe (8644) consumed 8492527616 bytes, MsMpEng.exe (3272) consumed 
+                   301805568 bytes, and explorer.exe (5696) consumed 125063168 bytes.
+
+
+

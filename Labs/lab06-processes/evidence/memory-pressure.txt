@@ -1,0 +1,129 @@
+Host: ubuntu-lab1   Kernel: 7.0.0-38-generic
+vm.swappiness = 60
+
+=== BEFORE  2026-11-22 13:35:46 ===
+               total        used        free      shared  buff/cache   available
+Mem:           5.2Gi       581Mi       4.5Gi       1.5Mi       406Mi       4.7Gi
+Swap:          4.0Gi          0B       4.0Gi
+
+NAME      TYPE SIZE USED PRIO
+/swap.img file   4G   0B   -1
+
+Memory hog started: python3 PID 2585
+
+=== DURING (sampled every 3 s until the hog dies) ===
+--- 13:35:46  (+0 s)  hog: 
+Mem:           5.2Gi       597Mi       4.5Gi       1.5Mi       406Mi       4.7Gi
+Swap:          4.0Gi          0B       4.0Gi
+pswpin 0 pswpout 0 
+--- 13:35:49  (+3 s)  hog: 13:35:48 allocated 300 MiB
+Mem:           5.2Gi       936Mi       4.2Gi       1.5Mi       406Mi       4.3Gi
+Swap:          4.0Gi          0B       4.0Gi
+pswpin 0 pswpout 0 
+--- 13:35:52  (+6 s)  hog: 13:35:52 allocated 700 MiB
+Mem:           5.2Gi       1.2Gi       3.8Gi       1.5Mi       406Mi       4.0Gi
+Swap:          4.0Gi          0B       4.0Gi
+pswpin 0 pswpout 0 
+--- 13:35:55  (+9 s)  hog: 13:35:54 allocated 1000 MiB
+Mem:           5.2Gi       1.5Gi       3.5Gi       1.5Mi       406Mi       3.7Gi
+Swap:          4.0Gi          0B       4.0Gi
+pswpin 0 pswpout 0 
+--- 13:35:58  (+12 s)  hog: 13:35:57 allocated 1300 MiB
+Mem:           5.2Gi       1.8Gi       3.2Gi       1.5Mi       406Mi       3.4Gi
+Swap:          4.0Gi          0B       4.0Gi
+pswpin 0 pswpout 0 
+--- 13:36:01  (+15 s)  hog: 13:36:00 allocated 1600 MiB
+Mem:           5.2Gi       2.1Gi       2.9Gi       1.5Mi       406Mi       3.1Gi
+Swap:          4.0Gi          0B       4.0Gi
+pswpin 0 pswpout 0 
+--- 13:36:04  (+18 s)  hog: 13:36:04 allocated 1900 MiB
+Mem:           5.2Gi       2.4Gi       2.6Gi       1.5Mi       406Mi       2.8Gi
+Swap:          4.0Gi          0B       4.0Gi
+pswpin 0 pswpout 0 
+--- 13:36:07  (+21 s)  hog: 13:36:07 allocated 2200 MiB
+Mem:           5.2Gi       2.7Gi       2.3Gi       1.5Mi       406Mi       2.5Gi
+Swap:          4.0Gi          0B       4.0Gi
+pswpin 0 pswpout 0 
+--- 13:36:10  (+24 s)  hog: 13:36:10 allocated 2500 MiB
+Mem:           5.2Gi       3.0Gi       2.0Gi       1.5Mi       406Mi       2.2Gi
+Swap:          4.0Gi          0B       4.0Gi
+pswpin 0 pswpout 0 
+--- 13:36:13  (+27 s)  hog: 13:36:12 allocated 2800 MiB
+Mem:           5.2Gi       3.4Gi       1.7Gi       1.5Mi       406Mi       1.9Gi
+Swap:          4.0Gi          0B       4.0Gi
+pswpin 0 pswpout 0 
+--- 13:36:16  (+30 s)  hog: 13:36:15 allocated 3100 MiB
+Mem:           5.2Gi       3.6Gi       1.4Gi       1.5Mi       406Mi       1.6Gi
+Swap:          4.0Gi          0B       4.0Gi
+pswpin 0 pswpout 0 
+--- 13:36:19  (+33 s)  hog: 13:36:19 allocated 3400 MiB
+Mem:           5.2Gi       3.9Gi       1.2Gi       1.5Mi       406Mi       1.3Gi
+Swap:          4.0Gi          0B       4.0Gi
+pswpin 0 pswpout 0 
+--- 13:36:22  (+36 s)  hog: 13:36:22 allocated 3700 MiB
+Mem:           5.2Gi       4.2Gi       900Mi       1.5Mi       406Mi       1.0Gi
+Swap:          4.0Gi          0B       4.0Gi
+pswpin 0 pswpout 0 
+--- 13:36:25  (+39 s)  hog: 13:36:25 allocated 3900 MiB
+Mem:           5.2Gi       4.4Gi       697Mi       1.5Mi       406Mi       869Mi
+Swap:          4.0Gi          0B       4.0Gi
+pswpin 0 pswpout 0 
+--- 13:36:28  (+42 s)  hog: 13:36:27 allocated 4100 MiB
+Mem:           5.2Gi       4.6Gi       483Mi       1.5Mi       406Mi       655Mi
+Swap:          4.0Gi          0B       4.0Gi
+pswpin 0 pswpout 0 
+--- 13:36:31  (+45 s)  hog: 13:36:30 allocated 4300 MiB
+Mem:           5.2Gi       4.9Gi       215Mi       1.5Mi       406Mi       387Mi
+Swap:          4.0Gi          0B       4.0Gi
+pswpin 0 pswpout 0 
+--- 13:36:34  (+48 s)  hog: 13:36:34 allocated 4800 MiB
+Mem:           5.2Gi       5.1Gi       191Mi       1.5Mi       202Mi       163Mi
+Swap:          4.0Gi       144Mi       3.9Gi
+pswpin 51 pswpout 36757 
+--- 13:36:37  (+51 s)  hog: 13:36:37 allocated 5200 MiB
+Mem:           5.2Gi       5.1Gi       139Mi       1.5Mi       184Mi       103Mi
+Swap:          4.0Gi       482Mi       3.5Gi
+pswpin 51 pswpout 123334 
+--- 13:36:40  (+54 s)  hog: 13:36:40 allocated 5700 MiB
+Mem:           5.2Gi       5.0Gi       244Mi       1.5Mi       160Mi       195Mi
+Swap:          4.0Gi       1.0Gi       3.0Gi
+pswpin 58 pswpout 269691 
+--- 13:36:43  (+57 s)  hog: 13:36:43 allocated 6200 MiB
+Mem:           5.2Gi       5.1Gi       187Mi       1.4Mi       160Mi       138Mi
+Swap:          4.0Gi       1.5Gi       2.5Gi
+pswpin 79 pswpout 385305 
+--- 13:36:46  (+60 s)  hog: 13:36:46 allocated 6700 MiB
+Mem:           5.2Gi       5.1Gi       198Mi       1.4Mi       147Mi       143Mi
+Swap:          4.0Gi       1.9Gi       2.1Gi
+pswpin 81 pswpout 510956 
+--- 13:36:49  (+63 s)  hog: 13:36:49 allocated 7000 MiB
+Mem:           5.2Gi       4.9Gi       406Mi       1.4Mi       141Mi       348Mi
+Swap:          4.0Gi       2.5Gi       1.5Gi
+pswpin 81 pswpout 667022 
+--- 13:36:52  (+66 s)  hog: 13:36:52 allocated 7600 MiB
+Mem:           5.2Gi       5.2Gi       138Mi       1.4Mi       141Mi        80Mi
+Swap:          4.0Gi       2.8Gi       1.2Gi
+pswpin 81 pswpout 725162 
+--- 13:36:55  (+69 s)  hog: 13:36:55 allocated 8000 MiB
+Mem:           5.2Gi       5.1Gi       208Mi       1.4Mi       141Mi       149Mi
+Swap:          4.0Gi       3.2Gi       787Mi
+pswpin 83 pswpout 846804 
+--- 13:36:59  (+73 s)  hog: 13:36:58 allocated 8400 MiB
+Mem:           5.2Gi       5.1Gi       212Mi       1.4Mi       141Mi       154Mi
+Swap:          4.0Gi       3.6Gi       383Mi
+pswpin 83 pswpout 950361 
+--- 13:37:02  (+76 s)  hog: 13:37:01 allocated 8900 MiB
+Mem:           5.2Gi       5.2Gi       161Mi       1.4Mi        58Mi        61Mi
+Swap:          4.0Gi       4.0Gi          0B
+pswpin 83 pswpout 1048487 
+
+Hog exited with status 137  (137 = killed by SIGKILL, i.e. the OOM killer)
+Last allocation line: 13:37:01 allocated 8900 MiB
+
+=== AFTER  2026-11-22 13:37:10 ===
+               total        used        free      shared  buff/cache   available
+Mem:           5.2Gi       487Mi       4.8Gi       1.4Mi       102Mi       4.8Gi
+Swap:          4.0Gi        14Mi       4.0Gi
+
+NAME      TYPE SIZE  USED PRIO
+/swap.img file   4G 14.8M   -1

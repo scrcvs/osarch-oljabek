@@ -1,0 +1,8 @@
+Kernel log since 2026-11-22 13:35:46 — filtered for OOM events (hog PID was 2585)
+
+Nov 22 13:37:02 ubuntu-lab1 kernel: python3 invoked oom-killer: gfp_mask=0x440dc0(GFP_KERNEL_ACCOUNT|__GFP_ZERO|__GFP_COMP), order=0, oom_score_adj=0
+Nov 22 13:37:02 ubuntu-lab1 kernel:  oom_kill_process.cold+0x8/0xac
+Nov 22 13:37:02 ubuntu-lab1 kernel:  __alloc_pages_may_oom+0x10a/0x1d0
+Nov 22 13:37:02 ubuntu-lab1 kernel: [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+Nov 22 13:37:02 ubuntu-lab1 kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=/,mems_allowed=0,global_oom,task_memcg=/user.slice/user-1000.slice/session-4.scope,task=python3,pid=2585,uid=0
+Nov 22 13:37:02 ubuntu-lab1 kernel: Out of memory: Killed process 2585 (python3) total-vm:9234792kB, anon-rss:5001784kB, file-rss:2468kB, shmem-rss:0kB, UID:0 pgtables:18036kB oom_score_adj:0
