@@ -1,0 +1,251 @@
+===== #01 ===== 
+C:\lab07
+===== #02 ===== 
+DESKTOP-MITQ35D
+desktop-mitq35d\muha
+===== #03 ===== 
+ Volume in drive C has no label.
+ Volume Serial Number is 92A6-9887
+
+ Directory of C:\dojo
+
+11/29/2026  10:57 PM    <DIR>          .
+11/29/2026  10:56 PM    <DIR>          backup
+11/29/2026  10:56 PM    <DIR>          logs
+11/29/2026  10:57 PM                27 notes.txt
+11/29/2026  10:48 PM                51 scores.txt
+               2 File(s)             78 bytes
+
+ Directory of C:\dojo\logs
+
+11/29/2026  10:56 PM    <DIR>          .
+11/29/2026  10:57 PM    <DIR>          ..
+11/29/2026  10:48 PM             1,071 app.log
+11/29/2026  10:56 PM    <DIR>          old
+               1 File(s)          1,071 bytes
+               3 Dir(s)  42,038,247,424 bytes free
+===== #04 ===== 
+dojo started
+22:57:37.21
+===== #05 ===== 
+C:\Windows\System32\PING.EXE
+===== #06 ===== 
+   IPv4 Address. . . . . . . . . . . : 192.168.192.132(Preferred) 
+   Default Gateway . . . . . . . . . : 192.168.192.2
+   DNS Servers . . . . . . . . . . . : 192.168.192.2
+===== #07 ===== 
+137
+===== #08 ===== 
+notepad started, PID found with tasklist, killed with taskkill /pid 
+===== #09 ===== 
+ERROR disk quota exceeded for user1 
+ERROR disk quota exceeded for user2 
+ERROR disk quota exceeded for user3 
+ERROR disk quota exceeded for user4 
+ERROR disk quota exceeded for user5 
+ERROR disk quota exceeded for user6 
+ERROR disk quota exceeded for user7 
+===== #10 ===== 
+11
+===== #11 ===== 
+ Volume in drive C has no label.
+ Volume Serial Number is 92A6-9887
+
+ Directory of C:\dojo\backup
+
+11/29/2026  10:48 PM             1,071 app.log
+               1 File(s)          1,071 bytes
+
+ Directory of C:\dojo\logs
+
+11/29/2026  10:48 PM             1,071 app.log
+               1 File(s)          1,071 bytes
+
+     Total Files Listed:
+               2 File(s)          2,142 bytes
+               0 Dir(s)  42,038,747,136 bytes free
+===== #12 ===== 
+File Not Found
+===== #13 ===== 
+gateway OK 
+===== #14 ===== 
+1:INFO user1 login ok 
+10:INFO user10 login ok 
+11:INFO user11 login ok 
+12:INFO user12 login ok 
+13:INFO user13 login ok 
+14:INFO user14 login ok 
+15:INFO user15 login ok 
+16:INFO user16 login ok 
+17:INFO user17 login ok 
+18:INFO user18 login ok 
+19:INFO user19 login ok 
+31:ERROR disk quota exceeded for user1 
+38:WARN slow response for user1 
+More than one line: findstr matches substrings, so user1 also matches user10-user19. 
+===== #15 ===== 
+95 aidos
+88 dana
+79 timur
+72 zarina
+61 bekzat
+===== #16 ===== 
+
+Image Name                     PID Session Name        Session#    Mem Usage
+========================= ======== ================ =========== ============
+dwm.exe                       1044 Console                    1     52,884 K
+Memory Compression            1120 Services                   0     97,364 K
+MsMpEng.exe                   3272 Services                   0    126,712 K
+explorer.exe                  5696 Console                    1    237,408 K
+SearchHost.exe                6396 Console                    1     53,280 K
+StartMenuExperienceHost.e     6408 Console                    1     81,036 K
+LockApp.exe                   4612 Console                    1     56,624 K
+ShellExperienceHost.exe       2012 Console                    1     66,756 K
+===== #17 ===== 
+  TCP    0.0.0.0:135            0.0.0.0:0              LISTENING       400
+  TCP    [::]:135               [::]:0                 LISTENING       400
+
+Image Name                     PID Services                                    
+========================= ======== ============================================
+svchost.exe                    400 RpcEptMapper, RpcSs                         
+
+Image Name                     PID Services                                    
+========================= ======== ============================================
+svchost.exe                    400 RpcEptMapper, RpcSs                         
+===== #19 ===== 
+C:\dojo\errors.txt 16 
+C:\dojo\notes.txt 27 
+C:\dojo\procs.txt 10610 
+C:\dojo\scores.txt 51 
+C:\dojo\backup\app.log 1071 
+C:\dojo\logs\app.log 1071 
+===== #20 ===== 
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Sunday, November 29, 2026 11:24:26 PM
+   Source : C:\dojo\logs\
+     Dest : C:\dojo\backup\logs\
+
+    Files : *.*
+	    
+  Options : *.* /S /E /DCOPY:DA /COPY:DAT /PURGE /MIR /R:1000000 /W:30 
+
+------------------------------------------------------------------------------
+
+	  New Dir          1	C:\dojo\logs\
+	    New File  		    1071	app.log100%  
+	  New Dir          0	C:\dojo\logs\old\
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         2         2         0         0         0         0
+   Files :         1         1         0         0         0         0
+   Bytes :     1.0 k     1.0 k         0         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+
+
+   Speed :             357,000 Bytes/sec.
+   Speed :              20.428 MegaBytes/min.
+   Ended : Sunday, November 29, 2026 11:24:26 PM
+
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Sunday, November 29, 2026 11:24:46 PM
+   Source : C:\dojo\logs\
+     Dest : C:\dojo\backup\logs\
+
+    Files : *.*
+	    
+  Options : *.* /S /E /DCOPY:DA /COPY:DAT /PURGE /MIR /R:1000000 /W:30 
+
+------------------------------------------------------------------------------
+
+	                   2	C:\dojo\logs\
+	    New File  		       5	new.txt100%  
+	                   0	C:\dojo\logs\old\
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         2         0         2         0         0         0
+   Files :         2         1         1         0         0         0
+   Bytes :     1.0 k         5     1.0 k         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+
+
+   Speed :                 833 Bytes/sec.
+   Speed :               0.048 MegaBytes/min.
+   Ended : Sunday, November 29, 2026 11:24:46 PM
+
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Sunday, November 29, 2026 11:25:12 PM
+   Source : C:\dojo\logs\
+     Dest : C:\dojo\backup\logs\
+
+    Files : *.*
+	    
+  Options : *.* /S /E /DCOPY:DA /COPY:DAT /PURGE /MIR /R:1000000 /W:30 
+
+------------------------------------------------------------------------------
+
+	                   1	C:\dojo\logs\
+	  *EXTRA File 		       5	new.txt
+	                   0	C:\dojo\logs\old\
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         2         0         2         0         0         0
+   Files :         1         0         1         0         0         1
+   Bytes :     1.0 k         0     1.0 k         0         0         5
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+   Ended : Sunday, November 29, 2026 11:25:12 PM
+
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Sunday, November 29, 2026 11:25:26 PM
+   Source : C:\dojo\logs\
+     Dest : C:\dojo\backup\logs\
+
+    Files : *.*
+	    
+  Options : *.* /S /E /DCOPY:DA /COPY:DAT /PURGE /MIR /R:1000000 /W:30 
+
+------------------------------------------------------------------------------
+
+	                   1	C:\dojo\logs\
+	                   0	C:\dojo\logs\old\
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         2         0         2         0         0         0
+   Files :         1         0         1         0         0         0
+   Bytes :     1.0 k         0     1.0 k         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+   Ended : Sunday, November 29, 2026 11:25:26 PM
+
+===== #18 ===== 
+
+Pinging dojo.test [127.0.0.1] with 32 bytes of data:
+Reply from 127.0.0.1: bytes=32 time<1ms TTL=128
+
+Ping statistics for 127.0.0.1:
+    Packets: Sent = 1, Received = 1, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+Ping request could not find host dojo.test. Please check the name and try again.
