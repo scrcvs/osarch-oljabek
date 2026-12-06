@@ -1,0 +1,6 @@
+$ ./Labs/lab08-bandit/scripts/bandit.sh
+Error: expected exactly 1 argument (level number), got 0.
+Usage: bandit.sh <level>
+  <level>  Bandit level number (non-negative integer, e.g. 0, 5, 12)
+$ echo $?
+1

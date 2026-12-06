@@ -1,0 +1,26 @@
+$ ./Labs/lab08-bandit/scripts/bandit.sh 0
+                         _                     _ _ _
+                        | |__   __ _ _ __   __| (_) |_
+                        | '_ \ / _` | '_ \ / _` | | __|
+                        | |_) | (_| | | | | (_| | | |_
+                        |_.__/ \__,_|_| |_|\__,_|_|\__|
+
+
+                      This is an OverTheWire game server.
+            More information on http://www.overthewire.org/wargames
+
+backend: gibson-0
+bandit0@bandit.labs.overthewire.org's password:
+
+[... OverTheWire welcome message (MOTD) trimmed ...]
+
+  Enjoy your stay!
+
+bandit0@bandit:~$ whoami
+bandit0
+bandit0@bandit:~$ exit
+logout
+Connection to bandit.labs.overthewire.org closed.
+
+# Run interactively: the script connected to bandit0@bandit.labs.overthewire.org on port 2220,
+# ssh asked for the password (not echoed), login succeeded and `whoami` confirms user bandit0.

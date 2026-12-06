@@ -1,0 +1,9 @@
+$ shellcheck --version | head -2
+ShellCheck - shell script analysis tool
+version: 0.11.0
+
+$ shellcheck Labs/lab08-bandit/scripts/bandit.sh
+$ echo $?
+0
+
+# No output and exit code 0: ShellCheck found no warnings.

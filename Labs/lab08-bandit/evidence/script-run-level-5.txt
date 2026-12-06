@@ -1,0 +1,22 @@
+$ timeout 5 ./Labs/lab08-bandit/scripts/bandit.sh 5
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+                         _                     _ _ _   
+                        | |__   __ _ _ __   __| (_) |_ 
+                        | '_ \ / _` | '_ \ / _` | | __|
+                        | |_) | (_| | | | | (_| | | |_ 
+                        |_.__/ \__,_|_| |_|\__,_|_|\__|
+                                                       
+
+                      This is an OverTheWire game server. 
+            More information on http://www.overthewire.org/wargames
+
+backend: gibson-0
+Permission denied, please try again.
+Permission denied, please try again.
+bandit5@bandit.labs.overthewire.org: Permission denied (publickey,password).
+$ echo $?
+255
+
+# The script reached bandit5@bandit.labs.overthewire.org on port 2220 (server banner above).
+# The run was non-interactive (no TTY), so no password was typed and the server refused
+# login with "Permission denied". Run interactively, ssh asks for the password instead.
