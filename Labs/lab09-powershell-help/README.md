@@ -144,3 +144,39 @@ Path: Get-Help about\_CommonParameters -> Get-Help about\_CommonParameters -Full
 
 
 
+
+
+
+
+CMD Comparison
+
+
+
+Q1 (Stop a service + force)
+
+\- \*\*CMD command:\*\* `sc stop <ServiceName>` (no `-Force` equivalent for dependent services; `sc` only provides `EnumDepend` to list dependencies).
+
+\- \*\*Path:\*\* `help` -> `sc /?`
+
+
+
+Q3 (Subfolders + depth limit)
+
+\- \*\*CMD command:\*\* `dir /S` (goes into subfolders; no equivalent exists in CMD to limit recursion depth, confirmed by checking all switches in `dir /?`).
+
+\- \*\*Path:\*\* `help` -> `dir /?`
+
+
+
+Q4 (Hidden files only)
+
+\- \*\*CMD command:\*\* `dir /A:H-D` (`H` selects hidden items and `-D` excludes directories).
+
+\- \*\*Path:\*\* `help` -> `dir /?`
+
+
+
+Closing Paragraph
+
+CMD was noticeably harder to get answers out of than PowerShell, especially on Q1, Q3, and Q4. For Q1, running `sc /?` didn't even parse cleanly—it printed an unrecognized command error before dumping a long list of subcommands without showing any equivalent to PowerShell's `-Force` parameter, whereas `Get-Help Stop-Service -Parameter Force` confirmed the exact behavior immediately. On Q3 and Q4, `dir /?` gave a dense screen of single-letter switches (`/S`, `/A:H-D`) with no usage examples and no mention of depth limits, so I had to read every flag just to confirm CMD has no equivalent to `-Depth`, while `Get-Help Get-ChildItem -Full` laid out every parameter clearly with examples.
+
