@@ -1,0 +1,27 @@
+=== Q1: stop service ===
+Error: Unrecognized command (sc /? does not parse cleanly before showing help).
+Summary of sc.exe usage:
+- Communicates with Windows services and the Service Control Manager.
+- Syntax: sc <server> [command] [service_name] <options...>
+- Relevant commands listed:
+  - stop: Sends a STOP control request to a service.
+  - EnumDepend: Lists service dependencies.
+  - query / queryex: Checks service status or lists services.
+  - start / pause / continue: Starts, pauses, or resumes a service.
+- Note: No -Force equivalent is listed for stopping dependent services.
+
+=== Q3: subfolders ===
+Summary of dir /? usage:
+- Displays a list of files and subdirectories in a directory.
+- Syntax: DIR [drive:][path][filename] [/A[[:]attributes]] [/B] [/O[[:]sortorder]] [/S] ...
+- Relevant switch:
+  - /S: Displays files in the specified directory and all subdirectories.
+- Note: No switch exists to limit recursion depth (no equivalent to PowerShell's -Depth).
+
+=== Q4: hidden files ===
+Summary of dir /? usage:
+- Relevant switch:
+  - /A: Displays files with specified attributes:
+    - D: Directories
+    - H: Hidden files
+    - - (prefix): Means NOT (so /A:H-D shows hidden files while excluding directories).
