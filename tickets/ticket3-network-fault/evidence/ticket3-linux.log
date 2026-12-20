@@ -1,0 +1,172 @@
+Script started on 2026-12-20 16:42:26+00:00 [TERM="linux" TTY="/dev/tty1" COLUMNS="160" LINES="50"]
+[?2004hstudent@ubuntu-lab1:~$ ip -br link
+[?2004l[1;36mlo               [0mUNKNOWN        [1;33m00:00:00:00:00:00 [0m<LOOPBACK,UP,LOWER_UP> 
+[1;36mens33            [0m[1;32mUP             [0m[1;33m00:0c:29:c4:96:d9 [0m<BROADCAST,MULTICAST,UP,LOWER_UP> 
+[?2004hstudent@ubuntu-lab1:~$ ip -br addr
+[?2004l[1;36mlo               [0mUNKNOWN        [1;35m127.0.0.1[0m/8 [1;94m::1[0m/128 
+[1;36mens33            [0m[1;32mUP             [0m[1;35m192.168.192.130[0m/24 metric 100 [1;94mfe80::20c:29ff:fec4:96d9[0m/64 
+[?2004hstudent@ubuntu-lab1:~$ ip route
+[?2004ldefault via [1;35m192.168.192.2 [0mdev [1;36mens33 [0mproto dhcp src [1;35m192.168.192.130 [0mmetric 100 
+[1;35m192.168.192.0/24 [0mdev [1;36mens33 [0mproto kernel scope link src [1;35m192.168.192.130 [0mmetric 100 
+[1;35m192.168.192.2 [0mdev [1;36mens33 [0mproto dhcp scope link src [1;35m192.168.192.130 [0mmetric 100 
+[?2004hstudent@ubuntu-lab1:~$ cat /etc/netplan/*.yaml
+[?2004lcat: /etc/netplan/00-installer-config.yaml: Permission denied
+[?2004hstudent@ubuntu-lab1:~$ sudo cat /etc/netplan/*.yaml
+[?2004l
+ping -c3[sudo: authenticate] Password: 
+ 192.168.192.2
+
+ping -c3 8.8.8.8
+
+ping -c3 google.com
+
+cat /etc/resolv.conf
+
+resolvectl status
+
+cat /etc/hosts
+
+sudo ufw status verbose
+
+sudo iptables -L -nsudo: Authentication failed, try again.
+[sudo: authenticate] Password: **********************                      
+sudo: Authentication failed, try again.
+[sudo: authenticate] Password: 
+sudo: maximum 3 incorrect authentication attempts
+[?2004hstudent@ubuntu-lab1:~$ ping -c3 8.8.8.8
+[?2004lPING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=128 time=103 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=128 time=104 ms
+64 bytes from 8.8.8.8: icmp_seq=3 ttl=128 time=103 ms
+
+--- 8.8.8.8 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2005ms
+rtt min/avg/max/mdev = 103.053/103.494/103.980/0.379 ms
+[?2004hstudent@ubuntu-lab1:~$ 
+[?2004l[?2004hstudent@ubuntu-lab1:~$ ping -c3 google.com
+[?2004lPING google.com (142.251.20.101) 56(84) bytes of data.
+64 bytes from bx-in-f101.1e100.net (142.251.20.101): icmp_seq=1 ttl=128 time=92.9 ms
+64 bytes from bx-in-f101.1e100.net (142.251.20.101): icmp_seq=2 ttl=128 time=92.7 ms
+64 bytes from bx-in-f101.1e100.net (142.251.20.101): icmp_seq=3 ttl=128 time=93.2 ms
+
+--- google.com ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2005ms
+rtt min/avg/max/mdev = 92.685/92.942/93.228/0.222 ms
+[?2004hstudent@ubuntu-lab1:~$ 
+[?2004l[?2004hstudent@ubuntu-lab1:~$ cat /etc/resolv.conf
+[?2004l# This is /run/systemd/resolve/stub-resolv.conf managed by man:systemd-resolved(8).
+# Do not edit.
+#
+# This file might be symlinked as /etc/resolv.conf. If you're looking at
+# /etc/resolv.conf and seeing this text, you have followed the symlink.
+#
+# This is a dynamic resolv.conf file for connecting local clients to the
+# internal DNS stub resolver of systemd-resolved. This file lists all
+# configured search domains.
+#
+# Run "resolvectl status" to see details about the uplink DNS servers
+# currently in use.
+#
+# Third party programs should typically not access this file directly, but only
+# through the symlink at /etc/resolv.conf. To manage man:resolv.conf(5) in a
+# different way, replace this symlink by a static file or a different symlink.
+#
+# See man:systemd-resolved.service(8) for details about the supported modes of
+# operation for /etc/resolv.conf.
+
+nameserver 127.0.0.53
+options edns0 trust-ad
+search .
+[?2004hstudent@ubuntu-lab1:~$ 
+[?2004l[?2004hstudent@ubuntu-lab1:~$ resolvectl status
+[?2004l[0;1;39mGlobal[0m[m
+[0;94m         Protocols:[0m -LLMNR -mDNS -DNSOverTLS DNSSEC=no/unsupported[m
+[0;94m  resolv.conf mode:[0m stub[m
+[m
+[0;1;39mLink 2 (ens33)[0m[m
+[0;94m    Current Scopes:[0m Script started on 2026-12-20 17:11:26+00:00 [TERM="linux" TTY="/dev/tty1" COLUMNS="160" LINES="50"]
+[?2004hstudent@ubuntu-lab1:~$ ip -br link
+[?2004l[1;36mlo               [0mUNKNOWN        [1;33m00:00:00:00:00:00 [0m<LOOPBACK,UP,LOWER_UP> 
+[1;36mens33            [0m[1;32mUP             [0m[1;33m00:0c:29:c4:96:d9 [0m<BROADCAST,MULTICAST,UP,LOWER_UP> 
+[?2004hstudent@ubuntu-lab1:~$ ip -br addr
+[?2004l[1;36mlo               [0mUNKNOWN        [1;35m127.0.0.1[0m/8 [1;94m::1[0m/128 
+[1;36mens33            [0m[1;32mUP             [0m[1;35m192.168.50.10[0m/24 [1;94mfe80::20c:29ff:fec4:96d9[0m/64 
+[?2004hstudent@ubuntu-lab1:~$ ip route
+[?2004ldefault via [1;35m192.168.50.1 [0mdev [1;36mens33 [0mproto static 
+[1;35m192.168.50.0/24 [0mdev [1;36mens33 [0mproto kernel scope link src [1;35m192.168.50.10 [0m
+[?2004hstudent@ubuntu-lab1:~$ ping -c3 8.8.8.8
+[?2004lPING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+From 192.168.50.10 icmp_seq=1 Destination Host Unreachable
+From 192.168.50.10 icmp_seq=2 Destination Host Unreachable
+From 192.168.50.10 icmp_seq=3 Destination Host Unreachable
+
+--- 8.8.8.8 ping statistics ---
+3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2071ms
+pipe 3
+[?2004hstudent@ubuntu-lab1:~$ ping -c3 google.com
+[?2004lping: google.com: Temporary failure in name resolution
+[?2004hstudent@ubuntu-lab1:~$ ping -c3 192.168.50.1
+[?2004lPING 192.168.50.1 (192.168.50.1) 56(84) bytes of data.
+From 192.168.50.10 icmp_seq=1 Destination Host Unreachable
+From 192.168.50.10 icmp_seq=2 Destination Host Unreachable
+From 192.168.50.10 icmp_seq=3 Destination Host Unreachable
+
+--- 192.168.50.1 ping statistics ---
+3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2080ms
+pipe 3
+[?2004hstudent@ubuntu-lab1:~$ sudo ls -l /etc/netplan/
+[?2004l[sudo: authenticate] Password: **********          
+total 8
+-rw------- 1 root root 207 Oct 18 17:56 00-installer-config.yaml
+-rw------- 1 root root 165 Dec 20 17:08 60-office.yaml
+[?2004hstudent@ubuntu-lab1:~$ sudo cat /etc/netplan/*.yaml
+[?2004l# This is the network config written by 'subiquity'
+network:
+  ethernets:
+    ens33:
+      dhcp4: true
+      dhcp6: true
+      match:
+        macaddress: 00:0c:29:c4:96:d9
+      set-name: ens33
+  version: 2
+network:
+  version: 2
+  ethernets:
+    ens33:
+      dhcp4: false
+      addresses: [192.168.50.10/24]
+      routes:
+        - to: default
+          via: 192.168.50.1
+[?2004hstudent@ubuntu-lab1:~$ sudo mv /etc/netplan/60-office.yaml ~/60-office.yaml.broken
+[?2004l[?2004hstudent@ubuntu-lab1:~$ sudo netplan apply
+[?2004l[?2004hstudent@ubuntu-lab1:~$ ip -br addr
+[?2004l[1;36mlo               [0mUNKNOWN        [1;35m127.0.0.1[0m/8 [1;94m::1[0m/128 
+[1;36mens33            [0m[1;32mUP             [0m[1;35m192.168.192.130[0m/24 metric 100 [1;94mfe80::20c:29ff:fec4:96d9[0m/64 
+[?2004hstudent@ubuntu-lab1:~$ ip route
+[?2004ldefault via [1;35m192.168.192.2 [0mdev [1;36mens33 [0mproto dhcp src [1;35m192.168.192.130 [0mmetric 100 
+[1;35m192.168.192.0/24 [0mdev [1;36mens33 [0mproto kernel scope link src [1;35m192.168.192.130 [0mmetric 100 
+[1;35m192.168.192.2 [0mdev [1;36mens33 [0mproto dhcp scope link src [1;35m192.168.192.130 [0mmetric 100 
+[?2004hstudent@ubuntu-lab1:~$ ping -c3 8.8.8.8
+[?2004lPING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=128 time=104 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=128 time=104 ms
+64 bytes from 8.8.8.8: icmp_seq=3 ttl=128 time=103 ms
+
+--- 8.8.8.8 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 103.336/103.746/104.206/0.356 ms
+[?2004hstudent@ubuntu-lab1:~$ ^V[Kping -c3 google.com
+[?2004lPING google.com (142.251.20.101) 56(84) bytes of data.
+64 bytes from bx-in-f101.1e100.net (142.251.20.101): icmp_seq=1 ttl=128 time=93.2 ms
+64 bytes from bx-in-f101.1e100.net (142.251.20.101): icmp_seq=2 ttl=128 time=92.9 ms
+64 bytes from bx-in-f101.1e100.net (142.251.20.101): icmp_seq=3 ttl=128 time=98.8 ms
+
+--- google.com ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2004ms
+rtt min/avg/max/mdev = 92.904/94.973/98.818/2.721 ms
+[?2004hstudent@ubuntu-lab1:~$ exit
+[?2004lexit
+
+Script done on 2026-12-20 17:21:17+00:00 [COMMAND_EXIT_CODE="0"]

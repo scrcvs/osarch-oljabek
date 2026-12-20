@@ -1,0 +1,3 @@
+# For Madina
+
+Both new computers had a wrong network setting saved on them, so they could not talk to the rest of the office network — and the shared folder and the internet both depend on that, which is why everything seemed broken at once. On the first computer, the address it uses on the network had been typed in by hand with the wrong number, and on the second one the network connection had been switched off and its "address book" for websites had a false entry for Google. I have corrected the settings on both computers, restarted them to make sure the fix stays, and the shared folder and internet now work.
