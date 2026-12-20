@@ -1,0 +1,27 @@
+Proves: names did not resolve; nslookup was asking 127.0.0.1; the hosts file had two added lines sending google.com to 10.10.10.10; the firewall was at its default (AllowOutbound) and not the cause. Transcribed from screenshots/windows-04.png and -05.png.
+
+C:\Windows\System32>ping google.com
+Ping request could not find host google.com. Please check the name and try again.
+
+C:\Windows\System32>nslookup google.com
+*** Default servers are not available
+Server:  UnKnown
+Address:  127.0.0.1
+
+*** UnKnown can't find google.com: No response from server
+
+C:\Windows\System32>type C:\Windows\System32\drivers\etc\hosts
+# Copyright (c) 1993-2009 Microsoft Corp.
+# ... (default Microsoft comments) ...
+# localhost name resolution is handled within DNS itself.
+#       127.0.0.1       localhost
+#       ::1             localhost
+
+10.10.10.10 google.com
+10.10.10.10 www.google.com
+
+C:\Windows\System32>netsh advfirewall show allprofiles
+Domain Profile Settings:   State ON   Firewall Policy BlockInbound,AllowOutbound
+Private Profile Settings:  State ON   Firewall Policy BlockInbound,AllowOutbound
+Public Profile Settings:   State ON   Firewall Policy BlockInbound,AllowOutbound
+Ok.

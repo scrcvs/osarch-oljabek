@@ -1,0 +1,10 @@
+Proves: after a restart google.com still answers and the hosts file is still clean, so both fixes are permanent. The fault script's saved answer is 5 (adapter disabled); the file keeps only the last run, so the hosts fault came from the other run. Transcribed from screenshots/windows-09.png.
+
+C:\Windows\System32>ping google.com
+    Minimum = 92ms, Maximum = 93ms, Average = 92ms
+
+C:\Windows\System32>type C:\Windows\System32\drivers\etc\hosts
+(only the default Microsoft comments — no 10.10.10.10 lines)
+
+C:\Windows\System32>type C:\ProgramData\t3\answer.txt
+5

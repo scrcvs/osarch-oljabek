@@ -1,0 +1,25 @@
+Proves: the Ethernet adapter had disappeared from ipconfig and netsh (only loopback left) and was Disabled — the second fault — and even the real DNS server could not be reached. Transcribed from screenshots/windows-06.png and the top of -07.png.
+
+C:\Windows\System32>ipconfig /all | findstr /i "DNS DHCP"
+   Primary Dns Suffix  . . . . . . . :
+
+C:\Windows\System32>netsh interface ipv4 show dnsservers
+
+Configuration for interface "Loopback Pseudo-Interface 1"
+    Statically Configured DNS Servers:    None
+    Register with which suffix:           Primary only
+
+C:\Windows\System32>ping www.google.com
+Ping request could not find host www.google.com. Please check the name and try again.
+
+C:\Windows\System32>nslookup google.com 192.168.192.2
+Server:  UnKnown
+Address:  192.168.192.2
+
+*** UnKnown can't find google.com: No response from server
+
+C:\Windows\System32>netsh interface show interface
+
+Admin State    State          Type             Interface Name
+-------------------------------------------------------------------------
+Disabled       Disconnected   Dedicated        Ethernet0

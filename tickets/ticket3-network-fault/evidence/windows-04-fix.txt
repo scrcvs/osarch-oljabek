@@ -1,0 +1,41 @@
+Proves: enabling the adapter brought back the DHCP address and internet by IP; removing the two hosts lines and flushing the cache made google.com resolve to its real address. Transcribed from screenshots/windows-07.png and -08.png.
+
+C:\Windows\System32>netsh interface set interface name="Ethernet0" admin=enabled
+
+C:\Windows\System32>ipconfig /all
+Ethernet adapter Ethernet0:
+   DHCP Enabled. . . . . . . . . . . : Yes
+   IPv4 Address. . . . . . . . . . . : 192.168.192.132(Preferred)
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Lease Obtained. . . . . . . . . . : Sunday, December 20, 2026 11:58:48 PM
+   Default Gateway . . . . . . . . . : 192.168.192.2
+   DNS Servers . . . . . . . . . . . : 192.168.192.2
+
+C:\Windows\System32>ping 8.8.8.8
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),   Average = 103ms
+
+C:\Windows\System32>findstr /v /c:"10.10.10.10" C:\Windows\System32\drivers\etc\hosts > %TEMP%\hosts.new
+C:\Windows\System32>copy /y %TEMP%\hosts.new C:\Windows\System32\drivers\etc\hosts
+        1 file(s) copied.
+C:\Windows\System32>ipconfig /flushdns
+Successfully flushed the DNS Resolver Cache.
+
+C:\Windows\System32>type C:\Windows\System32\drivers\etc\hosts
+(only the default Microsoft comments — no 10.10.10.10 lines)
+
+C:\Windows\System32>ping google.com
+Pinging google.com [142.251.20.101] with 32 bytes of data:
+Reply from 142.251.20.101: bytes=32 time=91ms TTL=128
+Reply from 142.251.20.101: bytes=32 time=93ms TTL=128
+Reply from 142.251.20.101: bytes=32 time=93ms TTL=128
+Reply from 142.251.20.101: bytes=32 time=92ms TTL=128
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+
+C:\Windows\System32>nslookup google.com
+Server:  UnKnown
+Address:  192.168.192.2
+
+DNS request timed out.
+    timeout was 2 seconds.
+Name:    google.com.localdomain
+Address:  142.251.20.101

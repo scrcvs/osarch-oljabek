@@ -1,0 +1,19 @@
+Proves: after the reboot the Linux VM boots without the wait-online hang, keeps its DHCP address 192.168.192.130 and reaches google.com — the fix survives a reboot. The fault script's saved answer (3 = wrong-subnet static IP) matches the diagnosis. Transcribed from screenshots/linux-04.png.
+
+System information as of Sun Dec 20 05:22:12 PM UTC 2026
+  IPv4 address for ens33: 192.168.192.130
+
+student@ubuntu-lab1:~$ ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+ens33            UP             192.168.192.130/24 metric 100 fe80::20c:29ff:fec4:96d9/64
+student@ubuntu-lab1:~$ ping -c3 google.com
+PING google.com (142.251.20.101) 56(84) bytes of data.
+64 bytes from bx-in-f101.1e100.net (142.251.20.101): icmp_seq=1 ttl=128 time=94.4 ms
+64 bytes from bx-in-f101.1e100.net (142.251.20.101): icmp_seq=2 ttl=128 time=92.3 ms
+64 bytes from bx-in-f101.1e100.net (142.251.20.101): icmp_seq=3 ttl=128 time=92.0 ms
+
+--- google.com ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 92.013/92.913/94.409/1.064 ms
+student@ubuntu-lab1:~$ sudo cat /root/.t3/answer
+3

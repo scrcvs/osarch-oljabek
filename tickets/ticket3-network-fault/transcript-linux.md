@@ -3,7 +3,7 @@
 Shell: bash
 Date: 20.12.2026
 VM: ubuntu-lab1 (Ubuntu 26.04.1 LTS, VMware NAT network 192.168.192.0/24)
-Session log: `evidence/ticket3-linux.log` (recorded with `script -a`)
+Session log: `evidence/linux-01-session.txt` (recorded with `script -a`)
 
 Rows are written while working, in the order the commands were run. Dead ends stay in.
 
@@ -48,4 +48,4 @@ No pre-broken VMs were available, so a fault was injected with `tools/break-linu
 | `sudo cat /root/.t3/answer` | 3 (the wrong-subnet static IP fault) | 3 | the injector's saved answer matches my diagnosis — checked only now, after the fix |
 | `cp ~/ticket3-linux.log /mnt/hgfs/Downloads/` | log copied to the host | Not a directory | dead end: wrong share name, mine is called Lab4Share |
 | `cp ~/ticket3-linux.log /mnt/hgfs/Lab4Share/` | copied | Not a directory (twice) | the shared folder wasn't mounted after the reboot |
-| `sudo vmhgfs-fuse .host:/ /mnt/hgfs -o allow_other`, then `cp` again | copied | no error | log copied out → `evidence/ticket3-linux.log` |
+| `sudo vmhgfs-fuse .host:/ /mnt/hgfs -o allow_other`, then `cp` again | copied | no error | log copied out → `evidence/linux-01-session.txt` |

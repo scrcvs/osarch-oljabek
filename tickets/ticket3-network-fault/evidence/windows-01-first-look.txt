@@ -1,0 +1,51 @@
+Proves: on the first look (normal, non-admin CMD) the Windows VM had a normal DHCP address, gateway and DNS server, the adapter was enabled, the default route existed and 8.8.8.8 answered — so the fault was not in the IP settings or routing. Also shows the google.coms typo dead end. Transcribed from screenshots/windows-01.png, -02.png, -03.png (CMD had no session recorder).
+
+C:\Users\muha>ipconfig /all
+
+Windows IP Configuration
+
+   Host Name . . . . . . . . . . . . : DESKTOP-MITQ35D
+   Primary Dns Suffix  . . . . . . . :
+   Node Type . . . . . . . . . . . . : Hybrid
+   IP Routing Enabled. . . . . . . . : No
+   WINS Proxy Enabled. . . . . . . . : No
+
+Ethernet adapter Ethernet0:
+
+   Connection-specific DNS Suffix  . : localdomain
+   Description . . . . . . . . . . . : Intel(R) 82574L Gigabit Network Connection
+   Physical Address. . . . . . . . . : 00-0C-29-B3-98-57
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+   Link-local IPv6 Address . . . . . : fe80::b21b:3c9b:aa24:6606%4(Preferred)
+   IPv4 Address. . . . . . . . . . . : 192.168.192.132(Preferred)
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Lease Obtained. . . . . . . . . . : Sunday, December 20, 2026 11:45:50 PM
+   Lease Expires . . . . . . . . . . : Monday, December 21, 2026 12:15:49 AM
+   Default Gateway . . . . . . . . . : 192.168.192.2
+   DHCP Server . . . . . . . . . . . : 192.168.192.254
+   DNS Servers . . . . . . . . . . . : 192.168.192.2
+   Primary WINS Server . . . . . . . : 192.168.192.2
+   NetBIOS over Tcpip. . . . . . . . : Enabled
+
+C:\Users\muha>netsh interface show interface
+
+Admin State    State          Type             Interface Name
+-------------------------------------------------------------------------
+Enabled        Connected      Dedicated        Ethernet0
+
+C:\Users\muha>route print
+IPv4 Route Table (active routes, abridged)
+Network Destination        Netmask          Gateway       Interface  Metric
+          0.0.0.0          0.0.0.0    192.168.192.2  192.168.192.132     25
+        127.0.0.0        255.0.0.0         On-link         127.0.0.1    331
+    192.168.192.0    255.255.255.0         On-link   192.168.192.132    281
+Persistent Routes:
+  None
+
+C:\Users\muha>ping 8.8.8.8
+Reply from 8.8.8.8: bytes=32 time=103ms TTL=128   (x4)
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+
+C:\Users\muha>ping google.coms
+Ping request could not find host google.coms. Please check the name and try again.
