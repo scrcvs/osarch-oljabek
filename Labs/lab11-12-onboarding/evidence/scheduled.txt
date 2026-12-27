@@ -1,0 +1,53 @@
+=== Linux ===
+$ crontab -l
+* * * * * /home/student/tool.sh disk >> /home/student/disk.log 2>&1
+$ cat ~/disk.log
+Disk usage on ubuntu-lab1, 2026-12-27 16:48:01
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           1.1G  1.6M  1.1G   1% /run
+/dev/sda2        20G  7.3G   12G  39% /
+tmpfs           2.7G     0  2.7G   0% /dev/shm
+none            1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+none            1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+tmpfs           2.7G     0  2.7G   0% /tmp
+none            1.0M     0  1.0M   0% /run/credentials/systemd-networkd.service
+none            1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs           537M  8.0K  537M   1% /run/user/1000
+Disk usage on ubuntu-lab1, 2026-12-27 16:49:01
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           1.1G  1.6M  1.1G   1% /run
+/dev/sda2        20G  7.3G   12G  39% /
+tmpfs           2.7G     0  2.7G   0% /dev/shm
+none            1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+none            1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+tmpfs           2.7G     0  2.7G   0% /tmp
+none            1.0M     0  1.0M   0% /run/credentials/systemd-networkd.service
+none            1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs           537M  8.0K  537M   1% /run/user/1000
+$ crontab -l   # after removing the line
+no crontab for student
+
+=== Windows ===
+PS> Get-ScheduledTaskInfo Lab11-Disk
+LastRunTime        : 12/27/2026 9:53:56 PM
+LastTaskResult     : 0
+NextRunTime        : 12/27/2026 9:54:55 PM
+NumberOfMissedRuns : 0
+TaskName           : Lab11-Disk
+TaskPath           : 
+PSComputerName     :
+
+PS> Get-Content C:\lab\disk.log
+Disk usage on DESKTOP-5FICH9J, 2026-12-27 21:52:56
+
+Name Root Used(GB) Free(GB)
+---- ---- -------- --------
+C    C:\     263.1    212.7
+
+
+
+Disk usage on DESKTOP-5FICH9J, 2026-12-27 21:53:57
+
+Name Root Used(GB) Free(GB)
+---- ---- -------- --------
+C    C:\     263.1    212.7

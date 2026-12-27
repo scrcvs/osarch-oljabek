@@ -1,0 +1,101 @@
+Script started on 2026-12-27 16:46:27+00:00 [COMMAND="bash ./record-linux.sh --session" TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="120" LINES="30"]
+(type 1 in the menu)
+
+$ ./tool.sh
+1) Disk usage
+2) Who is logged on
+3) Show one account and its groups
+4) Onboard a new employee
+Choose 1-4: 1
+Disk usage on ubuntu-lab1, 2026-12-27 16:46:49
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           1.1G  1.6M  1.1G   1% /run
+/dev/sda2        20G  7.3G   12G  39% /
+tmpfs           2.7G     0  2.7G   0% /dev/shm
+none            1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+none            1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+tmpfs           2.7G     0  2.7G   0% /tmp
+none            1.0M     0  1.0M   0% /run/credentials/systemd-networkd.service
+none            1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs           537M  8.0K  537M   1% /run/user/1000
+exit 0
+
+$ ./tool.sh disk
+Disk usage on ubuntu-lab1, 2026-12-27 16:46:49
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           1.1G  1.6M  1.1G   1% /run
+/dev/sda2        20G  7.3G   12G  39% /
+tmpfs           2.7G     0  2.7G   0% /dev/shm
+none            1.0M     0  1.0M   0% /run/credentials/systemd-journald.service
+none            1.0M     0  1.0M   0% /run/credentials/systemd-resolved.service
+tmpfs           2.7G     0  2.7G   0% /tmp
+none            1.0M     0  1.0M   0% /run/credentials/systemd-networkd.service
+none            1.0M     0  1.0M   0% /run/credentials/getty@tty1.service
+tmpfs           537M  8.0K  537M   1% /run/user/1000
+exit 0
+
+$ ./tool.sh users
+Nobody is logged on.
+exit 0
+
+$ ./tool.sh check student
+uid=1000(student) gid=1000(student) groups=1000(student),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users),101(lxd)
+exit 0
+
+$ ./tool.sh -h
+Usage: tool.sh [disk | users | check NAME | newuser NAME | -h]
+  disk          disk usage
+  users         who is logged on
+  check NAME    show one account and its groups
+  newuser NAME  onboard a new employee (run with sudo)
+  (no argument) show the menu and ask
+exit 0
+
+$ ./tool.sh dsk
+tool.sh: 'dsk' is not an entry. Use disk, users, check or newuser.
+Usage: tool.sh [disk | users | check NAME | newuser NAME | -h]
+exit 2
+
+$ ./tool.sh check
+tool.sh: give a user name, for example: tool.sh check dabenova
+Usage: tool.sh [disk | users | check NAME | newuser NAME | -h]
+exit 2
+
+$ ./tool.sh check Dana Abenova
+tool.sh: user name must be 3-16 lowercase letters or digits, starting with a letter, got 'Dana Abenova'
+Usage: tool.sh [disk | users | check NAME | newuser NAME | -h]
+exit 2
+
+$ ./tool.sh check 1x
+tool.sh: user name must be 3-16 lowercase letters or digits, starting with a letter, got '1x'
+Usage: tool.sh [disk | users | check NAME | newuser NAME | -h]
+exit 2
+
+$ ./tool.sh newuser dabenova
+tool.sh: newuser needs root, run: sudo ./tool.sh newuser dabenova
+exit 1
+
+$ ./tool.sh check dabenova
+tool.sh: account 'dabenova' does not exist
+exit 1
+
+$ sudo ./tool.sh newuser dabenova
+[sudo: authenticate] Password: **********          
+New password: 
+Retype new password: 
+passwd: password updated successfully
+Account 'dabenova' is ready:
+uid=1001(dabenova) gid=1001(dabenova) groups=1001(dabenova),50(staff)
+home /home/dabenova, mode 750, owner dabenova
+Last password change					: password must be changed
+exit 0
+
+$ ./tool.sh check dabenova
+uid=1001(dabenova) gid=1001(dabenova) groups=1001(dabenova),50(staff)
+exit 0
+
+$ sudo ./tool.sh newuser dabenova
+tool.sh: account 'dabenova' already exists - nothing changed.
+exit 3
+
+Script done on 2026-12-27 16:47:12+00:00 [COMMAND_EXIT_CODE="0"]
