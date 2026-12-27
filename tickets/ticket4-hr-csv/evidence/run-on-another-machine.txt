@@ -1,0 +1,15 @@
+﻿Computer: DESKTOP-FL28OFS
+PowerShell: 5.1.26100.10248
+Date: 2026-12-27 22:29
+Rows in:                      47
+Duplicates removed:           5
+Rows flagged as unrepairable: 4
+Rows OK:                      38
+  FLAGGED 1039: empty Email
+  FLAGGED 1040: empty Department
+  FLAGGED 1041: empty FullName
+  FLAGGED 1042: impossible HireDate '31.02.2023'
+Dates to double-check:        2 (see the Note column)
+Wrote C:\Users\TRXPC\Downloads\ticket4-test\output\staff-clean.csv
+Wrote C:\Users\TRXPC\Downloads\ticket4-test\output\staff-report.html
+Exit code: 0

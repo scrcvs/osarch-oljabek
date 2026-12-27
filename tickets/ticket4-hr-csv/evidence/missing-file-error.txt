@@ -1,0 +1,2 @@
+﻿ERROR: Input file not found: .\input\no-such-file.csv
+Exit code: 1
